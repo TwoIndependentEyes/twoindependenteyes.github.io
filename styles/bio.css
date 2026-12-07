@@ -42,8 +42,8 @@
 
   #bio-image-col {
     float: right;
-    width: clamp(80px, 28%, 150px);
-    margin: 0 0 0.5rem 1rem;
+    width: min(46%, 200px);
+    margin: 0 0 0.5rem 0.75rem;
   }
 
   #bio-text {
