@@ -15,7 +15,7 @@ export const FILM_AND_TV_SECTIONS = [
     label: "Coming Soon",
     entries: [
       {
-        title: "Trust The Man",
+        title: "Trust the Man",
         type: "Feature",
         genre: "Thriller",
         logline:
