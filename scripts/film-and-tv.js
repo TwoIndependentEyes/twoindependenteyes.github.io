@@ -1,4 +1,4 @@
-import { FILM_AND_TV_SECTIONS } from "../content.js?v=20261209";
+import { FILM_AND_TV_SECTIONS } from "../content.js?v=20261209-laurel";
 
 const FILM_INDEX = document.getElementById("film-index");
 
@@ -7,7 +7,7 @@ const createLine = (position) =>
     className: `entry-line entry-line--${position}`,
   });
 
-const createEntry = ({ title, type, genre, logline, href }) => {
+const createEntry = ({ title, type, genre, logline, href, laurel }) => {
   const entry = Object.assign(document.createElement("a"), {
     className: "entry",
     href: href || "coming-soon",
@@ -26,6 +26,13 @@ const createEntry = ({ title, type, genre, logline, href }) => {
       textContent: `${type} · ${genre}`,
     }),
   );
+
+  if (laurel) {
+    const image = Object.assign(document.createElement("img"), laurel, {
+      className: "entry-laurel",
+    });
+    meta.append(image);
+  }
 
   entry.append(
     createLine("top"),

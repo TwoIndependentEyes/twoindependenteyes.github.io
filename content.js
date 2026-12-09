@@ -21,6 +21,12 @@ export const FILM_AND_TV_SECTIONS = [
         logline:
           "During the Vietnam War, an ambitious Army Intelligence officer is assigned to investigate a decorated soldier with a mysterious past.",
         href: "/trust-the-man/",
+        laurel: {
+          src: "assets/images/sundance-2027-official-selection.png",
+          alt: "Official Selection, 2027 Sundance Film Festival",
+          width: 736,
+          height: 310,
+        },
       },
       {
         title: "Unspeakable",
