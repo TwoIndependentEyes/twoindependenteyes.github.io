@@ -148,7 +148,7 @@
       font: italic clamp(1.18rem, 2.04vw, 1.55rem)/1.43 var(--serif);
       text-wrap: pretty;
     }
-    figure { margin: 2rem auto 0; max-width: 48rem; }
+    .festival-still { margin: clamp(1.1rem, 2.6vw, 2rem) auto 0; max-width: 48rem; }
     figure img { display: block; width: 100%; height: auto; }
     figcaption { margin-top: 0.6rem; font-size: 1rem; }
     .film-links {
@@ -220,17 +220,12 @@
         <p class="director">Written and directed by <span>Will Graham</span></p>
         <p class="premiere">Premieres Sundance 2027</p>
         <p class="details">Details TBA</p>
+        <figure class="festival-still">
+          <img src="./assets/trust-the-man-sundance-2027.jpg" width="1920" height="1080" alt="Two uniformed men sit across a table in a sunlit room. Sundance Film Festival 2027 official selection, January 21–31.">
+        </figure>
         <hr class="rule">
         <p class="genre">Feature · Thriller</p>
         <p class="synopsis">During the Vietnam War, an Army intelligence officer investigates the past of a decorated soldier. The closer he gets to the man he’s been sent to watch, the harder it becomes to tell where duty ends and obsession begins.</p>
-
-        <!-- When the official still is released, add the image beside this
-             page, update the alt text and credit, then uncomment the figure.
-        <figure>
-          <img src="./trust-the-man-still.jpg" alt="Describe the published still here.">
-          <figcaption>Photo credit as supplied.</figcaption>
-        </figure>
-        -->
 
         <nav class="film-links" aria-label="Film listings">
           <a href="https://letterboxd.com/film/trust-the-man-1/" title="Trust the Man on Letterboxd">
