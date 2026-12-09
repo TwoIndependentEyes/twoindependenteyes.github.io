@@ -12,7 +12,7 @@ const createEntry = ({ title, type, genre, logline, href }) => {
     className: "entry",
     href: href || "coming-soon",
   });
-  if (href) entry.target = "_blank";
+  if (entry.origin !== window.location.origin) entry.target = "_blank";
 
   const meta = document.createElement("div");
   meta.className = "entry-meta";

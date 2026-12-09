@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c4beae">
+  <title>Trust the Man | Two Independent Eyes</title>
+  <meta name="description" content="Trust the Man, a Vietnam War thriller written and directed by Will Graham, starring Daniel Radcliffe and Jonathan Groff.">
+  <style>
+    @font-face {
+      font-family: "IM Fell English";
+      src: url("./assets/fell-regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "IM Fell English";
+      src: url("./assets/fell-italic.woff2") format("woff2");
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Special Elite";
+      src: url("./assets/special-elite.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: light;
+      --ink: #211f19;
+      --olive: #525640;
+      --typewriter: "Courier", "Courier New", ui-monospace, monospace;
+      --serif: "IM Fell English", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #c4beae url("./assets/graph-paper.webp") center top / cover;
+      color: var(--ink);
+      font-family: var(--serif);
+    }
+    .page {
+      width: min(92%, 65rem);
+      margin-inline: auto;
+      padding-block: clamp(1.75rem, 4.5vh, 3.25rem) 1.7rem;
+      text-align: center;
+    }
+    .masthead { margin: 0 auto clamp(1.25rem, 3.7vh, 2.25rem); }
+    .masthead a { display: inline-block; padding: 0.4rem; }
+    .masthead img { display: block; width: clamp(14rem, 30vw, 24rem); height: auto; }
+    a { color: inherit; text-underline-offset: 0.28em; }
+    a:hover { color: #474e32; }
+    a:focus-visible { outline: 2px solid var(--olive); outline-offset: 5px; }
+    .frame {
+      position: relative;
+      background-color: #e5e0d1;
+      background-image: radial-gradient(ellipse at 50% 37%, #eeeaddf0, #e0dbcbdf 74%, #d6d0bed9), url("./assets/graph-paper.webp");
+      background-size: cover;
+      background-position: center;
+    }
+    .frame-rule {
+      --line: #666952;
+      --star-gap: 0.9rem;
+      --ink-stops: var(--line) calc(50% - var(--star-gap)),
+        transparent calc(50% - var(--star-gap)) calc(50% + var(--star-gap)),
+        var(--line) calc(50% + var(--star-gap));
+      --across: linear-gradient(to right, var(--ink-stops));
+      --down: linear-gradient(to bottom, var(--ink-stops));
+      position: absolute;
+      inset: clamp(0.65rem, 1.6vw, 1.15rem);
+      pointer-events: none;
+      background:
+        var(--across) top / 100% 1px no-repeat,
+        var(--across) bottom / 100% 1px no-repeat,
+        var(--down) left / 1px 100% no-repeat,
+        var(--down) right / 1px 100% no-repeat;
+    }
+    .star {
+      position: absolute;
+      width: 0.85rem;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background: var(--line);
+      clip-path: polygon(50% 0, 61.2% 35.5%, 99% 35.5%, 68.5% 57.5%, 80% 94%, 50% 72%, 20% 94%, 31.5% 57.5%, 1% 35.5%, 38.8% 35.5%);
+    }
+    .star-top { left: 50%; top: 0.5px; }
+    .star-right { left: calc(100% - 0.5px); top: 50%; }
+    .star-bottom { left: 50%; top: calc(100% - 0.5px); }
+    .star-left { left: 0.5px; top: 50%; }
+    .sheet {
+      position: relative;
+      padding: clamp(2.65rem, 4.3vw, 3.85rem) clamp(1.5rem, 5.5vw, 4.75rem) clamp(2.4rem, 3.7vw, 3.15rem);
+    }
+    .cast {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      column-gap: clamp(0.6rem, 1.8vw, 1.35rem);
+      margin: 0;
+      font: 400 clamp(1.05rem, 1.7vw, 1.4rem)/1.45 var(--serif);
+    }
+    .cast span { white-space: nowrap; }
+    .cast .separator { font-size: 0.85em; color: var(--olive); }
+    h1 {
+      margin: clamp(0.8rem, 1.7vw, 1.3rem) 0 0.45rem;
+      font: 400 clamp(2rem, 7.4vw, 5.9rem)/1.06 "Special Elite", var(--typewriter);
+      color: #322f28;
+      letter-spacing: -0.028em;
+      text-wrap: balance;
+    }
+    h1 .high-strike { position: relative; top: -0.018em; }
+    h1 .low-strike { position: relative; top: 0.025em; }
+    .director {
+      margin: 0;
+      font: italic clamp(1rem, 1.5vw, 1.13rem)/1.5 var(--serif);
+    }
+    .director span { font-style: normal; }
+    .premiere,
+    .details {
+      font: 400 clamp(1rem, 1.75vw, 1.25rem)/1.5 var(--typewriter);
+    }
+    .premiere { margin: clamp(1.25rem, 2.4vw, 1.95rem) 0 0; }
+    .details {
+      margin: 0.15rem 0 0;
+      color: #535346;
+    }
+    .rule {
+      border: 0;
+      width: 5.25rem;
+      height: 2px;
+      margin: clamp(1.1rem, 2.6vw, 1.85rem) auto 0;
+      background: url("./assets/rough-line.webp") center / auto 100% repeat-x;
+      opacity: 0.54;
+    }
+    .genre {
+      margin: clamp(0.825rem, calc(1.3vw + 0.275rem), 1.2rem) auto;
+      color: #454934;
+      font-size: 0.83rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .synopsis {
+      margin: 0 auto;
+      max-width: 47ch;
+      color: #575449;
+      font: italic clamp(1.18rem, 2.04vw, 1.55rem)/1.43 var(--serif);
+      text-wrap: pretty;
+    }
+    figure { margin: 2rem auto 0; max-width: 48rem; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: 0.6rem; font-size: 1rem; }
+    .film-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.15rem clamp(0.65rem, 2.45vw, 1.75rem);
+      margin: clamp(0.9rem, 2.4vw, 1.65rem) auto 0;
+    }
+    .film-links a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+    }
+    .film-links a:hover { outline: 1px solid #777966; outline-offset: 4px; }
+    .film-links img { display: block; height: auto; max-width: 100%; }
+    .imdb { width: 3.05rem; }
+    .letterboxd { width: 7.4rem; }
+    .back {
+      display: inline-block;
+      padding-block: 0.6rem;
+      margin-top: 0.65rem;
+      font: italic 400 clamp(18px, 1.5vw, 20px)/normal var(--serif);
+      color: #111;
+      text-decoration: none;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    @media (max-width: 32rem) {
+      .page { width: calc(100% - 1.25rem); padding-top: 1.5rem; }
+      .cast { font-size: clamp(0.96rem, 4vw, 1.2rem); }
+      h1 { font-size: clamp(1.95rem, 9.15vw, 2.85rem); }
+      .sheet { padding-inline: 1.55rem; }
+      .film-links { column-gap: 0.75rem; }
+      .imdb { width: 2.75rem; }
+      .letterboxd { width: 6.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <a href="https://twoindependenteyes.com/?nav=open">
+        <img src="./assets/wordmark.webp" width="1000" height="123" alt="Two Independent Eyes">
+      </a>
+    </header>
+    <main class="frame">
+      <span class="frame-rule" aria-hidden="true">
+        <span class="star star-top"></span>
+        <span class="star star-right"></span>
+        <span class="star star-bottom"></span>
+        <span class="star star-left"></span>
+      </span>
+      <article class="sheet" aria-labelledby="film-title">
+        <p class="cast">
+          <span class="visually-hidden">Starring </span><span>Daniel Radcliffe</span>
+          <span class="separator" aria-hidden="true">·</span>
+          <span class="visually-hidden"> and </span><span>Jonathan Groff</span>
+        </p>
+        <h1 id="film-title" aria-label="Trust the Man">T<span class="low-strike">R</span>UST <span class="high-strike">T</span>HE M<span class="low-strike">A</span>N</h1>
+        <p class="director">Written and directed by <span>Will Graham</span></p>
+        <p class="premiere">Premieres Sundance 2027</p>
+        <p class="details">Details TBA</p>
+        <hr class="rule">
+        <p class="genre">Feature · Thriller</p>
+        <p class="synopsis">During the Vietnam War, an Army intelligence officer investigates the past of a decorated soldier. The closer he gets to the man he’s been sent to watch, the harder it becomes to tell where duty ends and obsession begins.</p>
+
+        <!-- When the official still is released, add the image beside this
+             page, update the alt text and credit, then uncomment the figure.
+        <figure>
+          <img src="./trust-the-man-still.jpg" alt="Describe the published still here.">
+          <figcaption>Photo credit as supplied.</figcaption>
+        </figure>
+        -->
+
+        <nav class="film-links" aria-label="Film listings">
+          <a href="https://letterboxd.com/film/trust-the-man-1/" title="Trust the Man on Letterboxd">
+            <img class="letterboxd" src="./assets/letterboxd.svg" alt="Trust the Man on Letterboxd" width="512" height="54">
+          </a>
+          <a href="https://www.imdb.com/title/tt35672854/" title="Trust the Man on IMDb">
+            <img class="imdb" src="./assets/imdb.svg" alt="Trust the Man on IMDb" width="256" height="128">
+          </a>
+        </nav>
+      </article>
+    </main>
+    <a class="back" href="https://twoindependenteyes.com/film-and-tv">Back to Film &amp; TV</a>
+  </div>
+</body>
+</html>

@@ -20,7 +20,7 @@ export const FILM_AND_TV_SECTIONS = [
         genre: "Thriller",
         logline:
           "During the Vietnam War, an ambitious Army Intelligence officer is assigned to investigate a decorated soldier with a mysterious past.",
-        href: "https://www.imdb.com/title/tt35672854/",
+        href: "/trust-the-man/",
       },
       {
         title: "Unspeakable",
