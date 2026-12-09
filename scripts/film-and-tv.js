@@ -1,4 +1,4 @@
-import { FILM_AND_TV_SECTIONS } from "../content.js?v=20261209-laurel";
+import { FILM_AND_TV_SECTIONS } from "../content.js?v=5db12ee7";
 
 const FILM_INDEX = document.getElementById("film-index");
 
