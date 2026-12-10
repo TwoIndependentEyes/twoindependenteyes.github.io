@@ -33,6 +33,12 @@
   }
 }
 
+#bio-text a {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 @media (max-width: 767px) {
   #bio-layout {
     grid-template-columns: 1fr;
