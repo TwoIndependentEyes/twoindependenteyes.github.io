@@ -3,7 +3,7 @@
 }
 
 #subpage-wrap {
-  padding-bottom: 128px;
+  padding-bottom: 32px;
 }
 
 #bio-layout {
@@ -39,7 +39,24 @@
   text-underline-offset: 0.15em;
 }
 
+@media (min-width: 768px) {
+  #bio-text > p:first-child {
+    text-box-trim: trim-start;
+    text-box-edge: cap alphabetic;
+  }
+
+  @supports not (text-box-trim: trim-start) {
+    #bio-text > p:first-child {
+      margin-top: -0.5em;
+    }
+  }
+}
+
 @media (max-width: 767px) {
+  #subpage-wrap {
+    padding-bottom: 24px;
+  }
+
   #bio-layout {
     grid-template-columns: 1fr;
     gap: 2em;
