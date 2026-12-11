@@ -2,15 +2,11 @@
 
 ## EDITING CONTENT ON ABOUT AND FILM & TV PAGES
 
-Both pages' dynamic content is controlled within content.js, which is located in the root.
+GitHub Pages builds the About copy from `_data/about.json` and the film and television slate from `_data/film_and_tv.json`. Edit those files and publish normally. The build puts the content directly in the HTML and also generates the existing `content.js` exports.
 
-### ABOUT
+Each string in the About file is a paragraph. Each Film & TV section has a label and an array of entries. Set an entry’s `href` to its project URL, or leave it empty to link to Coming Soon.
 
-The About page's paragraph content can be edited using the ABOUT_PARAGRAPHS constant. Each comma-separated string is its own paragraph.
-
-### FILM & TV
-
-The Film & TV page's links can be edited using the FILM_AND_TV_LINKS constant. The external links are represented by a list of bracketed pairs -- each pair contains a "label" and a "destination". The labels are what show up as the text content within the link, while the destinations are the external web addresses you want to link to. For bracketed pairs where the destination slot is an empty string (""), the link will automatically direct to the Coming Soon page.
+When adding a public page, give it a unique title and description, set its canonical URL, and add that URL to `sitemap.xml`.
 
 ---
 

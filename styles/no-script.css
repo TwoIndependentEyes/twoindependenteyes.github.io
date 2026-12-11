@@ -1,0 +1,13 @@
+#blink-overlay,
+#background-wrap {
+  display: none;
+}
+
+#global-wrap,
+#navigation-wrap {
+  opacity: 1;
+}
+
+#navigation-wrap {
+  pointer-events: auto;
+}

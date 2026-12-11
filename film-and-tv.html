@@ -1,14 +1,20 @@
+---
+layout: none
+---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="assets/images/tie_favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Film & TV | Two Independent Eyes</title>
-    <meta
-      name="description"
-      content="Two Independent Eyes thrives on unique, impactful narrative storytelling. By challenging the expected, we aim to deliver moments rich with evocative power while carving spaces where stories are experienced in the most profound ways."
-    />
+    <title>Film &amp; TV | Two Independent Eyes</title>
+    <meta name="description" content="Explore films and television projects from Two Independent Eyes, including Trust the Man, Unspeakable, NDA, and the company’s development slate." />
+    <link rel="canonical" href="https://twoindependenteyes.com/film-and-tv" />
+    <meta property="og:site_name" content="Two Independent Eyes" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Film &amp; TV | Two Independent Eyes" />
+    <meta property="og:description" content="Explore films and television projects from Two Independent Eyes, including Trust the Man, Unspeakable, NDA, and the company’s development slate." />
+    <meta property="og:url" content="https://twoindependenteyes.com/film-and-tv" />
     <link rel="stylesheet" href="styles/global.css" />
     <link rel="stylesheet" href="styles/film-and-tv.css?v=20261209-laurel" />
 
@@ -27,6 +33,7 @@
     <link rel="prefetch" href="contact" />
     <!-- Fathom Analytics -->
     <script src="https://cdn.usefathom.com/script.js" data-site="MWOLHYZD" defer></script>
+    <noscript><link rel="stylesheet" href="styles/no-script.css" /></noscript>
   </head>
   <body>
     <div id="blink-overlay"><div id="blink-gradient"></div></div>
@@ -44,11 +51,32 @@
         </a>
       </div>
 
-      <main id="film-index"></main>
+      <main id="film-index" aria-label="Film and television projects">
+        {% for section in site.data.film_and_tv %}
+        <section class="film-section">
+          <header class="section-header"><span>{{ section.label | escape }}</span></header>
+          {% for entry in section.entries %}
+          {% assign href = entry.href | default: "coming-soon" %}
+          {% assign host = href | split: "/" %}
+          <a class="entry" href="{{ href | escape }}"{% if href contains "//" and host[2] != "twoindependenteyes.com" and host[2] != "www.twoindependenteyes.com" %} target="_blank" rel="noopener"{% endif %}>
+            <span class="entry-line entry-line--top"></span>
+            <div class="entry-meta">
+              <h2 class="entry-title">{{ entry.title | escape }}</h2>
+              <p class="entry-type">{{ entry.type | escape }} · {{ entry.genre | escape }}</p>
+              {% if entry.laurel %}
+              <img class="entry-laurel" src="{{ entry.laurel.src | escape }}" alt="{{ entry.laurel.alt | escape }}" width="{{ entry.laurel.width }}" height="{{ entry.laurel.height }}" />
+              {% endif %}
+            </div>
+            <p class="entry-logline">{{ entry.logline | escape }}</p>
+            <span class="entry-line entry-line--bottom"></span>
+          </a>
+          {% endfor %}
+        </section>
+        {% endfor %}
+      </main>
       <a id="back-button" href="./?nav=open">Take me back</a>
     </div>
     <script src="scripts/eye-blink.js"></script>
-    <script src="scripts/film-and-tv.js?v=5db12ee7" type="module"></script>
     </div>
   </body>
 </html>

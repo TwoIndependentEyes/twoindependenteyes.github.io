@@ -1,3 +1,6 @@
+---
+layout: none
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,10 +8,13 @@
     <link rel="icon" href="assets/images/tie_favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About | Two Independent Eyes</title>
-    <meta
-      name="description"
-      content="Two Independent Eyes thrives on unique, impactful narrative storytelling. By challenging the expected, we aim to deliver moments rich with evocative power while carving spaces where stories are experienced in the most profound ways."
-    />
+    <meta name="description" content="Meet Two Independent Eyes, the development and production company founded by Christian Hall. Learn about its approach to storytelling across film, television, and immersive theater." />
+    <link rel="canonical" href="https://twoindependenteyes.com/about" />
+    <meta property="og:site_name" content="Two Independent Eyes" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="About | Two Independent Eyes" />
+    <meta property="og:description" content="Meet Two Independent Eyes, the development and production company founded by Christian Hall. Learn about its approach to storytelling across film, television, and immersive theater." />
+    <meta property="og:url" content="https://twoindependenteyes.com/about" />
     <link rel="stylesheet" href="styles/global.css" />
     <link rel="stylesheet" href="styles/about.css" />
 
@@ -27,6 +33,7 @@
     <link rel="prefetch" href="contact" />
     <!-- Fathom Analytics -->
     <script src="https://cdn.usefathom.com/script.js" data-site="MWOLHYZD" defer></script>
+    <noscript><link rel="stylesheet" href="styles/no-script.css" /></noscript>
   </head>
   <body>
     <div id="blink-overlay"><div id="blink-gradient"></div></div>
@@ -49,6 +56,9 @@
 </div>
 
       <div id="about-paras">
+        {% for paragraph in site.data.about %}
+        <div>{{ paragraph | escape }}</div>
+        {% endfor %}
         <p id="bio-para">Founder &amp; Producer · <a href="bio">Christian Hall</a></p>
       </div>
     </div>
@@ -60,7 +70,6 @@
     </div>
 
     <script src="scripts/eye-blink.js"></script>
-    <script src="scripts/about.js" type="module"></script>
     </div>
   </body>
 </html>
