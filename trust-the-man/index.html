@@ -126,6 +126,27 @@
       margin: 0.15rem 0 0;
       color: #535346;
     }
+    .screening {
+      margin-top: 0.35rem;
+      font-size: clamp(0.95rem, 1.42vw, 1.075rem);
+      line-height: 1.55;
+    }
+    .screening a { color: inherit; text-decoration: none; }
+    .screening-group, .screening-cta { white-space: nowrap; }
+    .screening-cta { color: var(--ink); text-decoration: underline; }
+    .screening a:hover .screening-cta { color: #474e32; }
+    @media (max-width: 49rem) {
+      .screening a { display: inline-flex; flex-direction: column; align-items: center; }
+      .screening-divider { display: none; }
+    }
+    @media (max-width: 32rem) {
+      .screening { font-size: clamp(0.875rem, 4vw, 0.95rem); }
+      .screening time { white-space: normal; }
+      .screening-clock { white-space: nowrap; }
+    }
+    @media (max-width: 21rem) {
+      .screening { margin-inline: -0.5rem; letter-spacing: -0.015em; }
+    }
     .rule {
       border: 0;
       width: 5.25rem;
@@ -249,7 +270,9 @@
         <h1 id="film-title" aria-label="Trust the Man">T<span class="low-strike">R</span>UST <span class="high-strike">T</span>HE M<span class="low-strike">A</span>N</h1>
         <p class="director">Written and directed by <span>Will Graham</span></p>
         <p class="premiere">Premieres Sundance 2027</p>
-        <p class="details">Details TBA</p>
+        <p class="details screening">
+          <a href="https://festival.sundance.org/program/film/6b12d931975e3c82aad99cd8" aria-label="Macky Auditorium, Sunday, January 24, 2027 at 12 p.m. Mountain Time. Tickets and info for Trust the Man at Sundance."><span class="screening-group">Macky Auditorium</span><span class="screening-divider" aria-hidden="true"> · </span><time class="screening-group" datetime="2027-01-24T12:00:00-07:00">Sunday, January 24 at <span class="screening-clock">12 p.m. MT</span></time><span class="screening-divider" aria-hidden="true"> · </span><span class="screening-cta">Tickets &amp; info</span></a>
+        </p>
         <figure class="festival-still">
           <img src="./assets/trust-the-man-sundance-2027.jpg" width="1920" height="1080" alt="Two uniformed men sit across a table in a sunlit room. Sundance Film Festival 2027 official selection, January 21–31.">
         </figure>
