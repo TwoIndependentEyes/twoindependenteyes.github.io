@@ -12,6 +12,18 @@
 
 #background-wrap {
   justify-content: center;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* The closed menu must not give the animated scene its minimum height. */
+#navigation-wrap[inert] {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  overflow: hidden;
 }
 
 #background-video {
@@ -22,12 +34,24 @@
   object-fit: cover;
 }
 
-#home-logo {
+#enter-site,
+#background-wrap > #home-logo {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
   width: 100%;
   max-width: 1000px;
   cursor: pointer;
   z-index: 1;
 }
+
+#enter-site:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+
+#home-logo { display: block; }
 
 #navigation-wrap {
   z-index: 1;

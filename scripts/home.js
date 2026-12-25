@@ -1,17 +1,23 @@
-const HOME_LOGO = document.getElementById("home-logo");
+// Cached versions of the landing page use the image itself as the opener.
+const ENTER_SITE = document.getElementById("enter-site") || document.getElementById("home-logo");
 
 const NAVIGATION_WRAP = document.getElementById("navigation-wrap");
 
+NAVIGATION_WRAP.inert = true;
+
 const showNavigation = () => {
+  ENTER_SITE.disabled = true;
+  NAVIGATION_WRAP.inert = false;
   NAVIGATION_WRAP.classList.add("show");
   if (new URLSearchParams(window.location.search).get("nav") !== "open") {
     history.replaceState(null, "", "?nav=open");
   }
 };
 
-HOME_LOGO.addEventListener("click", () => {
+ENTER_SITE.addEventListener("click", (event) => {
   NAVIGATION_WRAP.style.transition = "opacity 0.25s ease";
   showNavigation();
+  if (event.detail === 0) NAVIGATION_WRAP.querySelector("a").focus();
 });
 
 if (new URLSearchParams(window.location.search).get("nav") === "open") {
