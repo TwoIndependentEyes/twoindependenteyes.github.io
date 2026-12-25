@@ -137,6 +137,36 @@ nav {
   display: none;
 }
 
+/* Fit the illustrated desktop menu by trimming its outer space first.
+   Both sizes have a floor so short windows can scroll naturally. */
+@media (min-width: 768px) {
+  #navigation-wrap {
+    --menu-edge: clamp(32px, calc(50vh - 336px), 64px);
+    display: grid;
+    grid-template-columns: 8vw minmax(0, 1fr) 8vw;
+    grid-template-rows: auto 1fr minmax(var(--menu-edge), max-content);
+    justify-items: center;
+    padding: var(--menu-edge) 0 0;
+  }
+
+  #navigation-wrap > #logo,
+  #navigation-wrap > nav {
+    grid-column: 2;
+  }
+
+  #navigation-wrap > nav {
+    max-width: clamp(840px, calc(100vh + 120px), 900px);
+  }
+
+  #navigation-wrap > #attribution {
+    position: static;
+    grid-column: 1 / -1;
+    justify-self: start;
+    align-self: end;
+    margin: 0 8px 8px;
+  }
+}
+
 @media (max-width: 767px) {
   #navigation-wrap {
     padding-inline: 20px;
