@@ -117,11 +117,31 @@
             <a href="contact">V. Correspondence</a>
           </div>
         </nav>
-        <div id="attribution">2026 © two independent eyes</div>
+        <div id="attribution"><span id="copyright-year"></span> © two independent eyes</div>
       </div>
 
       <script src="scripts/eye-blink.js"></script>
       <script src="scripts/home.js?v=viewport-center-1"></script>
+      <script type="module">
+        const copyrightYear = document.getElementById("copyright-year");
+        let midnightTimer;
+
+        function updateCopyrightYear() {
+          const now = new Date();
+          copyrightYear.textContent = String(now.getFullYear());
+
+          const midnight = new Date(now);
+          midnight.setHours(24, 0, 0, 0);
+          clearTimeout(midnightTimer);
+          midnightTimer = setTimeout(updateCopyrightYear, midnight - now);
+        }
+
+        updateCopyrightYear();
+        window.addEventListener("pageshow", updateCopyrightYear);
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) updateCopyrightYear();
+        });
+      </script>
     </div>
   </body>
 </html>
