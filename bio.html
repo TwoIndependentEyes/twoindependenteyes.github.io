@@ -10,7 +10,7 @@
       content="Christian Hall is a producer and the founder of Two Independent Eyes, a development and production company."
     />
     <link rel="stylesheet" href="styles/global.css" />
-    <link rel="stylesheet" href="styles/bio.css?v=bio-spacing" />
+    <link rel="stylesheet" href="styles/bio.css?v=portrait-1" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +66,15 @@
 
         <div id="bio-layout">
           <div id="bio-image-col">
-            <img id="bio-image" src="assets/images/christian_hall.png" alt="Christian Hall" />
+            <img
+              id="bio-image"
+              src="/assets/images/christian-hall-720.jpg"
+              srcset="/assets/images/christian-hall-720.jpg 720w, /assets/images/christian-hall-1440.jpg 1440w"
+              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1071px) calc(36vw - 27px), 359px"
+              width="720"
+              height="855"
+              alt="Christian Hall"
+            />
           </div>
           <div id="bio-text">
             <p>Christian Hall is a producer and the founder of Two Independent Eyes, a development and production company working across film, television, and immersive theater. His clients have included Warner Bros., Disney/ABC, and Amazon.</p>
